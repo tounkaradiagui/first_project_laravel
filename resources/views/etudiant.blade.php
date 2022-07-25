@@ -14,13 +14,13 @@
             </div>           
     @endif
     <table class="table table-bordered table-hover mt-2">
-        <thead>
+        <thead class="text-center">
             <tr>
             <th scope="col">#</th>
             <th scope="col">Nom</th>
             <th scope="col">Prénom</th>
             <th scope="col">Classe</th>
-            <th scope="col">Action</th>
+            <th colspan="2">Action</th>
             </tr>
         </thead>
         <tbody>
@@ -30,9 +30,10 @@
             <td>{{ $etudiant->nom }}</td>
             <td>{{ $etudiant->prenom }}</td>
             <td>{{ $etudiant->classe->libelle }}</td>
-            <td>
-                <a href="{{ route('etudiant.edit', [ 'etudiant'=>$etudiant->id]) }}" class="btn btn-info">Editer</a>
-
+            <td class="text-center">
+                <a href="{{ route('etudiant.edit', [ 'etudiant'=>$etudiant->id]) }}" class="btn btn-info">Editer</a>              
+            </td>
+            <td class="text-center">
                 <a href="#" class="btn btn-danger" onclick="if(confirm('Voulez-vous vraiment supprimer cet etudiant ?')){document.getElementById('form-{{$etudiant->id}}').submit()}">Supprimer</a>
                 <form id="form-{{$etudiant->id}}" action=" {{ route('etudiant.supprimer', ['etudiant'=>$etudiant->id]) }} " method="post">
                     @csrf
